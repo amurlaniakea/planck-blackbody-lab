@@ -1,7 +1,7 @@
 # Radiación del Cuerpo Negro de Max Planck — Laboratorio Interactivo (ES / EN / FR)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-00f3ff?style=for-the-badge&logo=github)](https://amurlaniakea.github.io/planck-blackbody-lab/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-ff007f?style=for-the-badge)](LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-ff007f?style=for-the-badge)](LICENSE)
 
 Aplicación web didáctica, visual e interactiva diseñada para aulas de **Bachillerato** y **Universidad** sobre el nacimiento de la física cuántica en 1900: **la Ley de Radiación del Cuerpo Negro de Max Planck**.
 
@@ -35,3 +35,17 @@ Aplicación web didáctica, visual e interactiva diseñada para aulas de **Bachi
 ## Despliegue en GitHub Pages
 
 Este repositorio incluye un flujo de trabajo automático en `.github/workflows/pages.yml` listo para desplegarse en `https://amurlaniakea.github.io/planck-blackbody-lab/`.
+
+---
+
+## 📧 Contacto
+
+- **Autor**: Pedro Sordo Martínez
+- **e-mail**: amurlaniakea@gmail.com
+- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
+
+---
+
+## Licencia
+
+Este proyecto está licenciado bajo la **GNU Affero General Public License v3.0 or later** — ver el archivo [LICENSE](LICENSE) para el texto completo.
