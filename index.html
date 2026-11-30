@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planck Lab // Radiación del Cuerpo Negro & Física Cuántica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- MathJax para ecuaciones nítidas -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior de navegación y controles -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="brand-code">h = 6.626×10⁻³⁴ J·s</span>
+      <span class="brand-title" data-i18n="appTitle">PLANCK_LAB // CUERPO NEGRO</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#simulator" data-i18n="navSim">01. Espectro</a>
+      <a href="#derivation" data-i18n="navDer">02. Ecuaciones</a>
+      <a href="#complementary" data-i18n="navComp">03. Doble Rendija & Cuántica</a>
+      <a href="#biography" data-i18n="navBio">04. Biografía</a>
+    </nav>
+
+    <div class="controls-bar">
+      <!-- Selector de idioma -->
+      <div class="lang-selector" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+      </div>
+
+      <!-- Selector modo oscuro / claro -->
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle color theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel" data-i18n="themeLight">CLARO</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Didáctico -->
+    <section class="hero card">
+      <div class="hero-badge" data-i18n="heroBadge">14 DICIEMBRE 1900 · BERLÍN · SOCIEDAD ALEMANA DE FÍSICA</div>
+      <h1 data-i18n="heroTitle">La Radiación del Cuerpo Negro y el Nacimiento del Cuanto</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Laboratorio interactivo para estudiantes de Bachillerato y Universidad. Explora cómo Max Planck resolvió la Catástrofe Ultravioleta cuantizando la energía: $E = h\nu$.
+      </p>
+      <div class="constants-strip">
+        <div class="const-item"><span>$h$</span> = 6.62607015 × 10⁻³⁴ J·s</div>
+        <div class="const-item"><span>$k_B$</span> = 1.380649 × 10⁻²³ J/K</div>
+        <div class="const-item"><span>$c$</span> = 2.99792458 × 10⁸ m/s</div>
+        <div class="const-item"><span>$b$</span> = 2.8977719 × 10⁻³ m·K</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: SIMULADOR INTERACTIVO DE RADIACIÓN DEL CUERPO NEGRO -->
+    <section id="simulator" class="card">
+      <div class="section-header">
+        <h2 data-i18n="simTitle">01 // Espectro de Radiación del Cuerpo Negro</h2>
+        <div class="level-toggle">
+          <span data-i18n="levelLabel">Nivel:</span>
+          <button class="lvl-btn active" data-level="hs" data-i18n="lvlHS">Bachillerato</button>
+          <button class="lvl-btn" data-level="uni" data-i18n="lvlUni">Universidad</button>
+        </div>
+      </div>
+
+      <p class="section-desc" data-i18n="simDesc">
+        Un cuerpo negro es un objeto ideal que absorbe el 100% de la radiación electromagnética incidente y emite un espectro térmico que depende únicamente de su temperatura absoluta $T$.
+      </p>
+
+      <div class="sim-grid">
+        <!-- Lienzo principal con curvas geodésicas neón -->
+        <div class="canvas-wrapper">
+          <canvas id="planckCanvas" width="820" height="440"></canvas>
+          <div class="canvas-legend">
+            <span class="leg-item"><i class="dot-cyan"></i> <span data-i18n="legPlanck">Ley de Planck (Cuántica)</span></span>
+            <span class="leg-item"><i class="dot-magenta"></i> <span data-i18n="legRJ">Rayleigh-Jeans (Clásica / Catástrofe UV)</span></span>
+            <span class="leg-item"><i class="dot-amber"></i> <span data-i18n="legWien">Aproximación de Wien</span></span>
+          </div>
+        </div>
+
+        <!-- Panel de control y telemetría -->
+        <aside class="control-panel">
+          <div class="control-group">
+            <label for="tempSlider">
+              <span data-i18n="tempLabel">Temperatura (T):</span>
+              <strong id="tempDisplay" class="neon-text">5778 K</strong>
+            </label>
+            <input type="range" id="tempSlider" min="1000" max="12000" step="10" value="5778" />
+            <div class="range-ticks">
+              <span>1000 K</span>
+              <span>5778 K (Sol)</span>
+              <span>12000 K</span>
+            </div>
+          </div>
+
+          <!-- Preajustes astrofísicos -->
+          <div class="presets-group">
+            <span class="preset-label" data-i18n="presetsTitle">Preajustes Físicos:</span>
+            <div class="preset-buttons">
+              <button class="preset-btn" data-temp="1800" data-i18n="preCandle">Llama / Lava (1800 K)</button>
+              <button class="preset-btn" data-temp="3000" data-i18n="preBulb">Filamento Tungsteno (3000 K)</button>
+              <button class="preset-btn active" data-temp="5778" data-i18n="preSun">Fotosfera Solar (5778 K)</button>
+              <button class="preset-btn" data-temp="9940" data-i18n="preSirius">Estrella Sirio A (9940 K)</button>
+            </div>
+          </div>
+
+          <!-- Capas visibles -->
+          <div class="toggles-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleRJ" checked />
+              <span data-i18n="chkRJ">Mostrar curva clásica Rayleigh-Jeans</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleWien" />
+              <span data-i18n="chkWien">Mostrar aproximación de Wien</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleSpectrum" checked />
+              <span data-i18n="chkSpectrum">Mostrar banda del espectro visible (380–750 nm)</span>
+            </label>
+          </div>
+
+          <!-- Telemetría en tiempo real -->
+          <div class="telemetry-box">
+            <div class="telemetry-row">
+              <span data-i18n="telPeak">Pico de emisión ($\lambda_{\max}$):</span>
+              <strong id="peakLambda" class="neon-cyan">501.5 nm</strong>
+            </div>
+            <div class="telemetry-row">
+              <span data-i18n="telRegime">Región espectral dominante:</span>
+              <strong id="spectralRegion">Visible (Verde-Cian)</strong>
+            </div>
+            <div class="telemetry-row">
+              <span data-i18n="telFlux">Emitancia Total ($M = \sigma T^4$):</span>
+              <strong id="totalPower" class="neon-amber">6.32 × 10⁷ W/m²</strong>
+            </div>
+            <div class="blackbody-preview">
+              <span data-i18n="telColor">Color percibido del cuerpo negro:</span>
+              <div id="starColorOrb" class="color-orb"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CÓMO MAX PLANCK DIO CON SUS ECUACIONES -->
+    <section id="derivation" class="card">
+      <div class="section-header">
+        <h2 data-i18n="derTitle">02 // ¿Cómo dedujo Max Planck sus ecuaciones?</h2>
+        <span class="tag-pill" data-i18n="derBadge">Un acto de desesperación</span>
+      </div>
+
+      <p class="section-desc" data-i18n="derIntro">
+        En octubre de 1900, los experimentos de precisión en el instituto PTR de Berlín (Lummer, Pringsheim, Rubens y Kurlbaum) demostraron que la ley de Wien fallaba en el infrarrojo lejano y la ley clásica de Rayleigh-Jeans divergía hacia el infinito en el ultravioleta.
+      </p>
+
+      <div class="steps-grid">
+        <!-- Paso 1 -->
+        <article class="step-card">
+          <div class="step-num">STEP_01</div>
+          <h3 data-i18n="step1Title">El fracaso clásico: La Catástrofe Ultravioleta</h3>
+          <p class="lvl-content lvl-hs" data-i18n="step1HS">
+            La física clásica asumía que las paredes de un horno caliente vibran como resortes microscópicos capaces de absorber o emitir cualquier cantidad continua de energía. Según el teorema de equipartición, cada modo de vibración tiene energía media $k_B T$, lo que predice energía infinita a longitudes de onda cortas (UV).
+          </p>
+          <p class="lvl-content lvl-uni hidden" data-i18n="step1Uni">
+            Calculando la densidad de modos electromagnéticos en una cavidad cúbica $g(\nu)d\nu = \frac{8\pi \nu^2}{c^3}d\nu$ y asignando $\langle E \rangle = k_B T$ por el teorema de equipartición clásico, se obtiene $u(\nu, T) = \frac{8\pi \nu^2}{c^3} k_B T$, cuya integral $\int_0^\infty u(\nu,T)d\nu \to \infty$ viola la conservación de la energía.
+          </p>
+          <div class="formula-box">
+            $$B_{\lambda}^{\text{RJ}}(T) = \frac{2 c k_B T}{\lambda^4} \xrightarrow{\lambda \to 0} \infty$$
+          </div>
+        </article>
+
+        <!-- Paso 2 -->
+        <article class="step-card">
+          <div class="step-num">STEP_02</div>
+          <h3 data-i18n="step2Title">La interpolación termodinámica de Planck</h3>
+          <p class="lvl-content lvl-hs" data-i18n="step2HS">
+            El 19 de octubre de 1900, Planck buscó una fórmula matemática que uniera ambos extremos: que se comportara como Rayleigh-Jeans para ondas largas y como Wien para ondas cortas. Analizó la relación entre la entropía $S$ y la energía $U$ de los osciladores de las paredes de la cavidad.
+          </p>
+          <p class="lvl-content lvl-uni hidden" data-i18n="step2Uni">
+            Planck estudió la segunda derivada de la entropía respecto a la energía media del oscilador: en el régimen de Wien $\frac{\partial^2 S}{\partial U^2} = -\frac{k_B}{\beta \nu U}$, mientras que en Rayleigh-Jeans $\frac{\partial^2 S}{\partial U^2} = -\frac{k_B}{U^2}$. Planck propuso la interpolación exacta $\frac{\partial^2 S}{\partial U^2} = -\frac{k_B}{U(U + h\nu)}$.
+          </p>
+          <div class="formula-box">
+            $$\frac{\partial^2 S}{\partial U^2} = -\frac{k_B}{U(U + h\nu)}$$
+          </div>
+        </article>
+
+        <!-- Paso 3 -->
+        <article class="step-card">
+          <div class="step-num">STEP_03</div>
+          <h3 data-i18n="step3Title">La hipótesis cuántica ($E = n h \nu$)</h3>
+          <p class="lvl-content lvl-hs" data-i18n="step3HS">
+            Para justificar físicamente su fórmula usando la estadística de Boltzmann ($S = k_B \ln W$), Planck tuvo que dividir la energía total en paquetes discretos e indivisibles llamados <strong>cuantos</strong>. Un oscilador de frecuencia $\nu$ solo puede tener energías múltiplos enteros de $h\nu$.
+          </p>
+          <p class="lvl-content lvl-uni hidden" data-i18n="step3Uni">
+            Al distribuir $P$ elementos de energía $\varepsilon = h\nu$ entre $N$ osciladores indistinguibles mediante combinatoria de Bose-Einstein $W = \frac{(N+P-1)!}{P!(N-1)!}$ y aplicar la aproximación de Stirling en $S = k_B \ln W$, la energía media del oscilador deja de ser $k_B T$ y pasa a ser:
+          </p>
+          <div class="formula-box">
+            $$E_n = n h \nu \quad (n = 0, 1, 2, \dots) \implies \langle E \rangle = \frac{h\nu}{e^{h\nu / k_B T} - 1}$$
+          </div>
+        </article>
+
+        <!-- Paso 4 -->
+        <article class="step-card">
+          <div class="step-num">STEP_04</div>
+          <h3 data-i18n="step4Title">La Ley de Radiación de Planck</h3>
+          <p class="lvl-content lvl-hs" data-i18n="step4HS">
+            Al sustituir la energía media cuantizada en la ecuación de la cavidad, el término exponencial del denominador frena la emisión a altas frecuencias (ultravioleta), eliminando el infinito y coincidiendo con precisión milimétrica con todos los experimentos.
+          </p>
+          <p class="lvl-content lvl-uni hidden" data-i18n="step4Uni">
+            Multiplicando la densidad espectral de modos por $\langle E \rangle$ y pasando de frecuencia $\nu$ a longitud de onda $\lambda = c/\nu$ mediante $|d\nu| = (c/\lambda^2)|d\lambda|$, obtenemos la radiancia espectral de Planck:
+          </p>
+          <div class="formula-box highlight-formula">
+            $$B_\lambda(T) = \frac{2 h c^2}{\lambda^5} \frac{1}{e^{\frac{h c}{\lambda k_B T}} - 1}$$
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LABORATORIOS COMPLEMENTARIOS (DOBLE RENDIJA Y EFECTO FOTOELÉCTRICO) -->
+    <section id="complementary" class="card">
+      <div class="section-header">
+        <h2 data-i18n="compTitle">03 // Laboratorios Cuánticos Complementarios</h2>
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="doubleSlitTab" data-i18n="tabSlit">Experimento de la Doble Rendija</button>
+          <button class="tab-btn" data-tab="photoelectricTab" data-i18n="tabPhoto">Efecto Fotoeléctrico (Einstein, 1905)</button>
+        </div>
+      </div>
+
+      <!-- Pestaña A: Doble Rendija -->
+      <div id="doubleSlitTab" class="tab-panel active">
+        <p class="section-desc" data-i18n="slitDesc">
+          La cuantización de la energía iniciada por Planck llevó a descubrir que la luz y la materia se comportan como onda y partícula simultáneamente. Observa cómo las ondas de probabilidad interfieren al pasar por dos rendijas, y qué ocurre si colocas un detector para observar por cuál rendija pasa cada cuanto.
+        </p>
+
+        <div class="sim-grid">
+          <div class="canvas-wrapper">
+            <canvas id="doubleSlitCanvas" width="820" height="380"></canvas>
+          </div>
+
+          <aside class="control-panel">
+            <div class="control-group">
+              <label for="slitWavelength">
+                <span data-i18n="slitLambdaLabel">Longitud de onda ($\lambda$):</span>
+                <strong id="slitLambdaVal" class="neon-cyan">520 nm</strong>
+              </label>
+              <input type="range" id="slitWavelength" min="380" max="750" step="5" value="520" />
+            </div>
+
+            <div class="control-group">
+              <label for="slitSeparation">
+                <span data-i18n="slitSepLabel">Separación entre rendijas ($d$):</span>
+                <strong id="slitSepVal" class="neon-amber">45 µm</strong>
+              </label>
+              <input type="range" id="slitSeparation" min="20" max="90" step="1" value="45" />
+            </div>
+
+            <div class="toggles-group">
+              <label class="checkbox-row detector-toggle">
+                <input type="checkbox" id="toggleDetector" />
+                <span data-i18n="chkDetector">Activar Detector "Qué-Camino" (Colapso de onda)</span>
+              </label>
+            </div>
+
+            <div class="telemetry-box">
+              <p id="slitExplanation" class="mini-info" data-i18n="slitInfoWave">
+                <strong>Modo Interferencia Cuántica:</strong> Cada fotón pasa en superposición por ambas rendijas. Las franjas brillantes corresponden a interferencia constructiva ($\Delta r = m\lambda$).
+              </p>
+              <button id="resetHitsBtn" class="preset-btn full-width" data-i18n="btnResetSlit">Reiniciar pantalla detectora</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Pestaña B: Efecto Fotoeléctrico -->
+      <div id="photoelectricTab" class="tab-panel hidden">
+        <p class="section-desc" data-i18n="photoDesc">
+          En 1905, Albert Einstein tomó la constante $h$ de Planck y demostró que la luz misma está formada por paquetes discretos (fotones) de energía $E = h
+u$. Si $h
+u$ es menor que la función de trabajo $\Phi$ del metal, ningún electrón es emitido, sin importar cuán brillante sea la luz.
+        </p>
+
+        <div class="sim-grid">
+          <div class="canvas-wrapper">
+            <canvas id="photoCanvas" width="820" height="360"></canvas>
+          </div>
+
+          <aside class="control-panel">
+            <div class="control-group">
+              <label for="metalSelect" data-i18n="metalLabel">Metal del cátodo ($\Phi$):</label>
+              <select id="metalSelect" class="cyber-select">
+                <option value="2.14">Cesio (Cs) — Φ = 2.14 eV</option>
+                <option value="2.28" selected>Sodio (Na) — Φ = 2.28 eV</option>
+                <option value="4.70">Cobre (Cu) — Φ = 4.70 eV</option>
+                <option value="5.65">Platino (Pt) — Φ = 5.65 eV</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="photoLambda">
+                <span data-i18n="photoLambdaLabel">Longitud de onda incidente ($\lambda$):</span>
+                <strong id="photoLambdaVal" class="neon-cyan">420 nm</strong>
+              </label>
+              <input type="range" id="photoLambda" min="180" max="750" step="5" value="420" />
+            </div>
+
+            <div class="telemetry-box">
+              <div class="telemetry-row">
+                <span data-i18n="photonEnergyLabel">Energía del fotón ($E = hc/\lambda$):</span>
+                <strong id="photonEnergyVal" class="neon-cyan">2.95 eV</strong>
+              </div>
+              <div class="telemetry-row">
+                <span data-i18n="kineticMaxLabel">Energía cinética máx. ($K_{\max} = h
+u - \Phi$):</span>
+                <strong id="kineticMaxVal" class="neon-amber">0.67 eV</strong>
+              </div>
+              <div class="telemetry-row">
+                <span data-i18n="photoStatusLabel">Estado de emisión:</span>
+                <strong id="photoStatusVal">EMISIÓN ACTIVA</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: BIOGRAFÍA COMPLETA Y MOMENTO HISTÓRICO (PLEGABLE Y PLEGADA POR DEFECTO) -->
+    <section id="biography" class="card bio-section">
+      <details id="planckBioDetails">
+        <summary class="bio-summary">
+          <div class="summary-left">
+            <span class="bio-tag" data-i18n="bioBadge">ARCHIVO HISTÓRICO // EXPANDIR BIOGRAFÍA</span>
+            <h2 data-i18n="bioSummaryTitle">04 // Max Planck (1858–1947): Biografía Completa y Contexto Histórico</h2>
+          </div>
+          <span class="chevron-icon" aria-hidden="true">▼</span>
+        </summary>
+
+        <div class="bio-content">
+          <div class="bio-grid">
+            <div class="bio-block">
+              <h3 data-i18n="bio1Title">1. Formación y el consejo de Philipp von Jolly (1858–1889)</h3>
+              <p data-i18n="bio1Text">
+                Max Karl Ernst Ludwig Planck nació el 23 de abril de 1858 en Kiel (entonces Ducado de Holstein), en el seno de una familia de juristas y académicos luteranos. Dotado de un talento musical extraordinario (tocaba el piano, el órgano y el violonchelo), dudó entre estudiar música o física en la Universidad de Múnich. En 1874, su profesor Philipp von Jolly le advirtió que la física era una ciencia casi terminada, donde solo quedaban «algunas motas de polvo por limpiar». Planck respondió que no deseaba descubrir mundos nuevos, sino comprender los fundamentos conocidos. Se doctoró en 1879 con una tesis sobre el Segundo Principio de la Termodinámica.
+              </p>
+            </div>
+
+            <div class="bio-block">
+              <h3 data-i18n="bio2Title">2. Berlín, el Imperio Alemán y el problema de la iluminación (1889–1900)</h3>
+              <p data-i18n="bio2Text">
+                En 1889 sucedió a Gustav Kirchhoff en la Universidad Friedrich Wilhelm de Berlín. En aquella época, Alemania lideraba la segunda revolución industrial y el gobierno fundó el <em>Physikalisch-Technische Reichsanstalt</em> (PTR) para estandarizar las mediciones de luminosidad de las nuevas lámparas eléctricas frente a las de gas. El problema industrial de medir cuánta luz emitía un filamento caliente se convirtió en el mayor enigma de la física teórica: la radiación del cuerpo negro.
+              </p>
+            </div>
+
+            <div class="bio-block">
+              <h3 data-i18n="bio3Title">3. La revolución conservadora de diciembre de 1900 y el Premio Nobel</h3>
+              <p data-i18n="bio3Text">
+                El 14 de diciembre de 1900, Planck presentó ante la Sociedad Alemana de Física su derivación teórica introduciendo la constante universal $h$ (a la que llamó <em>Wirkungsquantum</em> o cuanto de acción). Conservador por temperamento, Planck intentó durante años reconciliar su constante con la física clásica de Maxwell, hasta que Albert Einstein (1905) y Niels Bohr (1913) demostraron que la cuantización era una propiedad fundamental de la naturaleza. En 1918 recibió el Premio Nobel de Física (entregado en 1919) por el descubrimiento de los cuantos de energía.
+              </p>
+            </div>
+
+            <div class="bio-block">
+              <h3 data-i18n="bio4Title">4. Tragedias personales, resistencia moral y legado (1914–1947)</h3>
+              <p data-i18n="bio4Text">
+                La vida personal de Planck estuvo marcada por profundas tragedias: su primera esposa Marie Merck falleció en 1909; su hijo mayor Karl murió en la batalla de Verdún (1916); sus hijas gemelas Grete y Emma murieron durante el parto en 1917 y 1919; su hogar en Berlín con todos sus manuscritos fue destruido por un bombardeo aliado en 1944; y su hijo Erwin Planck fue ejecutado por la Gestapo en enero de 1945 tras participar en el atentado del 20 de julio contra Hitler. Tras la Segunda Guerra Mundial, la Sociedad Kaiser Wilhelm fue refundada en su honor como la <strong>Sociedad Max Planck</strong>. Falleció en Gotinga el 4 de octubre de 1947 a los 89 años.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-strip">
+            <div class="tl-node"><strong>1858</strong><span data-i18n="tl1">Nace en Kiel</span></div>
+            <div class="tl-node"><strong>1879</strong><span data-i18n="tl2">Tesis en Termodinámica</span></div>
+            <div class="tl-node"><strong>1900</strong><span data-i18n="tl3">Ley de Planck & Constante h</span></div>
+            <div class="tl-node"><strong>1918</strong><span data-i18n="tl4">Premio Nobel de Física</span></div>
+            <div class="tl-node"><strong>1947</strong><span data-i18n="tl5">Fallece en Gotinga</span></div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <span data-i18n="footerText">Laboratorio Didáctico de Física Cuántica · Código abierto para aulas de Bachillerato y Universidad</span> ·
+      <a href="https://github.com/amurlaniakea" target="_blank" rel="noopener noreferrer">@amurlaniakea</a>
+    </p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
